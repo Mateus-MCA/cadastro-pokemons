@@ -1,0 +1,191 @@
+.formContainer {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--bg-color) 50%, transparent) 20%,
+    color-mix(in srgb, #bebec1 50%, transparent)
+  );
+  padding: 2rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  width: 90%;
+  max-width: 500px;
+  margin: 2rem auto;
+  color: #fff;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  position: relative;
+}
+
+.formContainer::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle at center, #ffffff60 40%, transparent 41%);
+  border: 4px solid #626262;
+  border-radius: 50%;
+  opacity: 0.12;
+}
+
+.formContainer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0.1)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup label {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  display: block;
+  color: var(--text-color);
+}
+
+.textInput,
+.selectInput,
+.textareaInput {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  outline: none;
+  color: #333;
+  background-color: #ffffffcc;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.textInput:focus,
+.selectInput:focus,
+.textareaInput:focus {
+  box-shadow: 0 0 3px var(--accent-color), 0 0 10000px var(--card-bg-color);
+  transform: scale(1.02);
+}
+
+.textareaInput {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.rangeInput {
+  width: 100%;
+  cursor: pointer;
+  accent-color: var(--accent-color);
+  box-shadow: none;
+}
+
+.submitButton {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: 2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: var(--accent-color);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 14px rgba(255, 0, 0, 0.3);
+}
+
+.submitButton:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(255, 0, 0, 0.5);
+}
+
+.submitButton:active {
+  transform: scale(0.97);
+}
+
+.errorMessage,
+.successMessage {
+  text-align: center;
+  padding: 0.6rem 1rem;
+  border-radius: 1rem;
+  font-weight: 600;
+  animation: fadeIn 0.5s ease;
+  color: #fff;
+}
+
+.errorMessage {
+  background-color: var(--error-color);
+}
+
+.successMessage {
+  background-color: var(--success-color);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toastContainer {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  padding: 12px 18px;
+  border-radius: 10px;
+  color: white;
+  font-weight: 500;
+  animation: slideIn 0.4s ease forwards;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-width: 250px;
+}
+
+.toastSuccess {
+  background-color: var(--success-color);
+}
+
+.toastError {
+  background-color: var(--error-color);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}

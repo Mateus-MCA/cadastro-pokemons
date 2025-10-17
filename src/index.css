@@ -1,0 +1,27 @@
+:root {
+  --primary-color: #3b4cca;
+  --secondary-color: #ffcb05;
+  --accent-color: #ff6464;
+  --text-color: #333;
+  --bg-color: #f5f6fa;
+  --card-bg-color: #ffffff;
+  --success-color: #4caf50;
+  --error-color: #f44336;
+  --border-radius: 12px;
+  --box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+html {
+  overscroll-behavior: none;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  background: #fff
+    url(https://assets.pokemon.com/static2/_ui/img/chrome/container_bg.png);
+  color: var(--text-color);
+  margin: 0;
+  padding: 20px;
+}
